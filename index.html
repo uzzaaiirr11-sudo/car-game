@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Game - Uzair</title>
+<style>
+body{margin:0; background:#222; text-align:center; color:white; font-family:sans-serif;}
+#road{width:300px; height:500px; background:#444; margin:10px auto; position:relative; overflow:hidden; border:3px solid white;}
+#player{width:50px; height:90px; background:red; position:absolute; bottom:20px; left:125px; border-radius:10px; font-size:40px;}
+.enemy{width:50px; height:90px; background:yellow; position:absolute; top:-100px; border-radius:10px; font-size:40px;}
+button{padding:15px 30px; font-size:20px; margin:5px;}
+</style>
+</head>
+<body>
+<h2>🚗 کار گیم 🚗</h2>
+<p>Score: <span id="score">0</span></p>
+<div id="road">
+<div id="player">🚗</div>
+</div>
+<br>
+<button onclick="move(-1)">◀️ بائیں</button>
+<button onclick="move(1)">دائیں ▶️</button>
+<br><br>
+<button onclick="startGame()">گیم شروع کرو</button>
+<script>
+let player = document.getElementById("player");
+let road = document.getElementById("road");
+let scoreEl = document.getElementById("score");
+let pos = 125;
+let score = 0;
+let gameOn = false;
+function move(dir){
+  pos += dir * 30;
+  if(pos < 0) pos = 0;
+  if(pos > 250) pos = 250;
+  player.style.left = pos + "px";
+}
+function startGame(){
+  score = 0;
+  gameOn = true;
+  scoreEl.innerText = score;
+  createEnemy();
+  setInterval(function(){
+    if(gameOn){
+      score++;
+      scoreEl.innerText = score;
+    }
+  }, 100);
+}
+function createEnemy(){
+  if(!gameOn) return;
+  let e = document.createElement("div");
+  e.className = "enemy";
+  e.innerText = "🚙";
+  e.style.left = Math.floor(Math.random()*5)*55 + "px";
+  road.appendChild(e);
+  let top = -100;
+  let fall = setInterval(function(){
+    top += 5;
+    e.style.top = top + "px";
+    if(top > 500){
+      clearInterval(fall);
+      e.remove();
+    }
+    if(top > 380 && top < 470 && Math.abs(parseInt(e.style.left) - pos) < 40){
+      alert("گیم ختم! تمہارا سکور: " + score);
+      gameOn = false;
+      location.reload();
+    }
+  }, 20);
+  setTimeout(createEnemy, 1000);
+}
+</script>
+</body>
+</html>
